@@ -15,7 +15,7 @@ Maintenance refresh: dependencies, Python 3.15 support and CI updates; the behav
 - `uv.lock` is upgraded: granian 2.8.10, mypy 2.5.0, pytest 9.2.0, pytest-asyncio 1.5.0, Ruff 0.17.8,
   wemake-python-styleguide 1.9.1, flake8 7.5.0 and coverage 7.18.0.
 - Package classifiers and CI matrix now include Python 3.15.
-- CI and release workflows use `astral-sh/setup-uv@v10`.
+- CI and release workflows use `astral-sh/setup-uv@v10.4.2`.
 
 ### Fixed
 
