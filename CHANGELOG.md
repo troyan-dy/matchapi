@@ -6,6 +6,22 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-21
+
+Maintenance refresh: dependencies, Python 3.15 support and CI updates; the behavior and the public API are unchanged.
+
+### Changed
+
+- `uv.lock` is upgraded: granian 2.8.10, mypy 2.5.0, pytest 9.2.0, pytest-asyncio 1.5.0, Ruff 0.17.8,
+  wemake-python-styleguide 1.9.1, flake8 7.5.0 and coverage 7.18.0.
+- Package classifiers and CI matrix now include Python 3.15.
+- CI and release workflows use `astral-sh/setup-uv@v10.4.2`.
+
+### Fixed
+
+- `tests/test_matchapi.py` closes the granian subprocess stdout pipe and the `urllib` `HTTPError` response,
+  eliminating `ResourceWarning`s when running pytest with `-W error`.
+
 ## [0.3.1] - 2026-10-24
 
 Tooling and a refactor; the behavior and the public API are unchanged.
@@ -110,7 +126,8 @@ the handler contract, the request and the response rules are unchanged.
 - The `matchapi` command: `matchapi app` serves the module's `handle` with uvicorn; `--host`, `--port`,
   `--workers`, `--reload`.
 
-[Unreleased]: https://github.com/troyan-dy/matchapi/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/troyan-dy/matchapi/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/troyan-dy/matchapi/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/troyan-dy/matchapi/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/troyan-dy/matchapi/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/troyan-dy/matchapi/compare/v0.2.0...v0.2.1
