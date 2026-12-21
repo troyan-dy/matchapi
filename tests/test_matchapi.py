@@ -551,6 +551,8 @@ def wait_until_serving(process: subprocess.Popen[bytes], base: str) -> None:
 def stop(process: subprocess.Popen[bytes]) -> None:
     process.terminate()
     process.wait(timeout=10)
+    if process.stdout is not None:
+        process.stdout.close()
 
 
 @pytest.fixture
@@ -569,6 +571,11 @@ def sample_url(request: pytest.FixtureRequest) -> str:
     return base
 
 
+def read_error(error: UrllibHTTPError) -> tuple[int, bytes]:
+    with error:
+        return error.code, error.read()
+
+
 def test_granian_serves_the_sample_over_http(sample_url: str) -> None:
     created = UrllibRequest(  # noqa: S310
         f"{sample_url}/users", data=b'{"name": "ann"}', headers={"Content-Type": "application/json"}, method="POST"
@@ -578,4 +585,4 @@ def test_granian_serves_the_sample_over_http(sample_url: str) -> None:
         assert json.loads(response.read()) == {"id": 7, "name": "ann"}
     with pytest.raises(UrllibHTTPError) as error:
         urlopen(f"{sample_url}/nothing", timeout=5)  # noqa: S310
-    assert (error.value.code, error.value.read()) == (404, b"Not Found")
+    assert read_error(error.value) == (404, b"Not Found")

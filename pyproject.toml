@@ -1,6 +1,6 @@
 [project]
 name = "matchapi"
-version = "0.3.1"
+version = "0.3.2"
 description = "One-function HTTP framework for granian over RSGI: match replaces the router"
 readme = "README.md"
 license = "MIT"
@@ -43,6 +43,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Internet :: WWW/HTTP",
   "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
   "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
@@ -58,12 +59,12 @@ Changelog = "https://github.com/troyan-dy/matchapi/blob/master/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
-  "mypy>=2.4",
-  "pytest>=9.1",
-  "pytest-asyncio>=1.4",
+  "mypy>=2.5",
+  "pytest>=9.2",
+  "pytest-asyncio>=1.5",
   "pytest-cov>=7.1",
   "ruff>=0.17",
-  "wemake-python-styleguide>=1.8.1",
+  "wemake-python-styleguide>=1.9.1",
 ]
 
 [build-system]
